@@ -1,0 +1,9 @@
+name = "p3-recommendation-canary"
+compatibility_date = "2025-10-01"
+workers_dev = false
+preview_urls = false
+
+[assets]
+directory = "../dist/cloudflare/p3"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"

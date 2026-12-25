@@ -38,7 +38,7 @@ The project auto-deploys to `learning-theory.arithmetic.guru` via GitHub Actions
 ### Manual Deployment
 The GitHub Action performs these steps:
 1. Converts README.md to index.html using pandoc
-2. Deploys all *.html files via SCP to the web server
+2. Stages selected public HTML and CSS, uploads to Cloudflare, and verifies the production routes
 
 ## Adding New Games
 

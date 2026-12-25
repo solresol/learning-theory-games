@@ -71,3 +71,7 @@ Explore more interactive mathematical and computational tools:
 - **[Exponential Growth Calculator](https://exponentials.arithmetic.guru)**: Visualize and explore exponential growth patterns
 - **[Bead Sort Simulator](https://bead-sort.arithmetic.guru)**: Watch the elegant physics-based bead sort algorithm in action
 - **[Aphid Population Explosion](https://aphids.arithmetic.guru)**: Simulate population dynamics and exponential growth with aphid colonies
+
+## Hosting
+
+The public games deploy via GitHub Actions to Cloudflare Workers Static Assets. See [the deployment notes](https://github.com/solresol/learning-theory-games/blob/main/cloudflare/CANARY.md) for exact routes, verification and rollback.

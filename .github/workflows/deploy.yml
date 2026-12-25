@@ -1,31 +1,61 @@
-name: Deploy
+name: Deploy to Cloudflare
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      verify_public:
+        description: "Check the public domains after upload (disable only before initial route association)"
+        default: true
+        type: boolean
+      verify_only:
+        description: "Verify the public sites without replacing the current Worker contents"
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install pandoc
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+      - name: Install Pandoc
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc
-
-      - name: Build index.html
+      - name: Stage and validate production assets
+        run: python3 scripts/build-cloudflare-canary.py
+      - name: Validate Wrangler configuration
         run: |
-          # Create a modified README that skips the header content for prettier formatting
-          sed -n '8,$p' README.md > README_body.md
-          pandoc README_body.md -o index.html --template=index-template.html --css=index-style.css --metadata title="Learning Theory Games"
-
-      - name: Deploy HTML files
-        uses: appleboy/scp-action@v0.1.4
-        with:
-          host: merah.cassia.ifost.org.au
-          username: numbertarget
-          key: ${{ secrets.NUMBER_TARGET_SSH_KEY }}
-          source: "*.html,*.css"
-          target: /var/www/vhosts/learning-theory.arithmetic.guru/htdocs/
+          npx --yes wrangler@4.177.0 deploy --dry-run --config cloudflare/learning-production.toml
+          npx --yes wrangler@4.177.0 deploy --dry-run --config cloudflare/p3-production.toml
+      - name: Publish to the approved Workers with dashboard-managed routes
+        if: github.event_name == 'push' || !inputs.verify_only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_WORKERS_SUBDOMAIN: ifost
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.177.0 deploy --config cloudflare/learning-production.toml
+          npx --yes wrangler@4.177.0 deploy --config cloudflare/p3-production.toml
+      - name: Verify the production entry points
+        if: github.event_name == 'push' || inputs.verify_public || inputs.verify_only
+        run: |
+          python3 scripts/verify-cloudflare.py dist/cloudflare/learning https://learning-theory.arithmetic.guru --allow-insights
+          python3 scripts/verify-cloudflare.py dist/cloudflare/p3 https://p3.symmachus.org --allow-insights
