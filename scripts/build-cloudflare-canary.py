@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
+import sys
 import shutil
 import subprocess
 import tempfile
@@ -68,6 +69,9 @@ def main():
         (site / "build.json").write_text(json.dumps({"revision": revision}) + "\n", encoding="utf-8")
     verify(learning, ("index.html", "index-style.css", *GAMES, "build.json"))
     verify(p3, ("index.html", "p3-recommendation-engine.html", "build.json"))
+    if "--canary" in sys.argv:
+        for site in (learning, p3):
+            (site / "_headers").write_text("/*\n  X-Robots-Tag: noindex\n", encoding="utf-8")
 
 if __name__ == "__main__":
     main()

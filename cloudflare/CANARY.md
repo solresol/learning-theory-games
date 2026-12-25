@@ -3,7 +3,7 @@
 Nothing in this change replaces the push-to-main Merah workflow. The manual canary
 has no production routes or custom domains and runs on a GitHub-hosted Ubuntu runner.
 The default manual input validates the build and Wrangler configuration without
-deploying. No credential is needed until the deploy step is explicitly selected.
+deploying. No credential is needed until the deploy step is explicitly selected. Branch pushes validate but never deploy. The transformed MovieLens data are redistributed for this existing noncommercial educational demo under the linked original conditions; attribution is visible in the game.
 
 ## Build and validation
 
@@ -11,8 +11,8 @@ From a clean checkout, with Python 3.10+, Pandoc and Node 22:
 
 ```sh
 python3 scripts/build-cloudflare-canary.py
-npx --yes wrangler@4.59.0 deploy --dry-run --config cloudflare/learning-canary.toml
-npx --yes wrangler@4.59.0 deploy --dry-run --config cloudflare/p3-canary.toml
+npx --yes wrangler@4.135.0 deploy --dry-run --config cloudflare/learning-canary.toml
+npx --yes wrangler@4.135.0 deploy --dry-run --config cloudflare/p3-canary.toml
 ```
 
 Staging takes seven named games, CSS, a Pandoc-built index, and revision JSON for
