@@ -2,3 +2,6 @@
 zubarev.py
 zubarev.py~
 zubsample1.csv
+
+# Generated Cloudflare canary staging output.
+/dist/
