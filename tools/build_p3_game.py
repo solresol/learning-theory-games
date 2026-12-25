@@ -588,7 +588,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                         <li><span class="step-num">2</span><span>The canvas first checks displayed users, then fills the rest with random MovieLens users who rated it at least 3.5 stars.</span></li>
                         <li><span class="step-num">3</span><span>Each P3 walk samples one of your movies, one displayed user linked to it, then one other movie that user liked.</span></li>
                     </ul>
-                    <p class="footnote">Dataset: MovieLens ml-latest-small, generated 2018-09-26. User ids are anonymized. This demo uses ratings of 3.5 or higher as liked edges.</p>
+                    <p class="footnote">Dataset: MovieLens ml-latest-small, generated 2018-09-26. User ids are anonymized. This demo uses ratings of 3.5 or higher as liked edges. Source: University of Minnesota GroupLens (Harper and Konstan, 2015, <a href="https://doi.org/10.1145/2827872">ACM TiiS</a>). The transformed data remain subject to the <a href="https://files.grouplens.org/datasets/movielens/ml-latest-small-README.html">MovieLens usage license</a>, including its restrictions on commercial use; no endorsement or warranty is implied.</p>
                 </section>
             </aside>
         </div>
